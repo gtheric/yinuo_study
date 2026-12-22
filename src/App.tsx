@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Cloud, RefreshCw, Settings2, Sparkles } from 'lucide-react';
 import type { Accent, WordItem } from '@shared/models';
@@ -26,7 +26,9 @@ export function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'home' });
   const [selectedMode, setSelectedMode] = useState<SessionModeChoice>('mixed');
   const [syncBadge, setSyncBadge] = useState<'idle' | 'syncing' | 'ok' | 'err'>('idle');
+  const [syncToast, setSyncToast] = useState<string | null>(null);
   const [showParentGate, setShowParentGate] = useState(false);
+  const lastSyncAttemptRef = useRef<number>(0);
 
   useEffect(() => {
     void ensureInitialData().then(() => setReady(true));
@@ -65,13 +67,21 @@ export function App() {
     return mistakes.filter((m) => m.status === 'active' && activeWordIds.has(m.wordId)).length;
   }, [words, mistakes]);
 
-  const triggerBackgroundSync = useCallback(async () => {
+  const triggerBackgroundSync = useCallback(async (force = false) => {
     if (!settings.familyCode || !settings.familyToken) return;
     if (typeof navigator !== 'undefined' && !navigator.onLine) return;
+    const nowMs = Date.now();
+    if (!force && nowMs - lastSyncAttemptRef.current < 10_000) return;
+    lastSyncAttemptRef.current = nowMs;
+
     setSyncBadge('syncing');
     try {
-      await runBidirectionalSync(false);
+      const res = await runBidirectionalSync(false);
       setSyncBadge('ok');
+      if (res.pulledWords > 0) {
+        setSyncToast(`☁️ 已同步 ${res.pulledWords} 个更新单词`);
+        setTimeout(() => setSyncToast(null), 3000);
+      }
       setTimeout(() => setSyncBadge('idle'), 2500);
     } catch {
       setSyncBadge('err');
@@ -80,9 +90,25 @@ export function App() {
 
   useEffect(() => {
     if (ready && settings.familyCode && settings.familyToken) {
-      void triggerBackgroundSync();
+      void triggerBackgroundSync(true);
     }
   }, [ready, settings.familyCode]);
+
+  // Auto-sync when returning to foreground on iPad/iPhone PWA (e.g. right after AI imports new words)
+  useEffect(() => {
+    if (!ready || !settings.familyCode || !settings.familyToken) return;
+    const handleResume = () => {
+      if (document.visibilityState === 'visible') {
+        void triggerBackgroundSync(false);
+      }
+    };
+    window.addEventListener('focus', handleResume);
+    document.addEventListener('visibilitychange', handleResume);
+    return () => {
+      window.removeEventListener('focus', handleResume);
+      document.removeEventListener('visibilitychange', handleResume);
+    };
+  }, [ready, settings.familyCode, settings.familyToken, triggerBackgroundSync]);
 
   const activeParentPasscode = settings.parentPasscode ?? '1234';
 
@@ -144,7 +170,7 @@ export function App() {
             {settings.familyCode && (
               <button
                 type="button"
-                onClick={() => void triggerBackgroundSync()}
+                onClick={() => void triggerBackgroundSync(true)}
                 className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1.5 text-xs font-bold text-stone-600 shadow-xs ring-1 ring-amber-100 hover:bg-amber-50"
                 title="点击立即同步云端"
               >
@@ -188,6 +214,11 @@ export function App() {
 
       {/* Main Content */}
       <main className="px-4 py-5 sm:py-6">
+        {syncToast && (
+          <div className="mx-auto mb-4 max-w-4xl animate-pop rounded-2xl bg-emerald-500 px-4 py-2.5 text-center text-xs font-extrabold text-white shadow-sm">
+            {syncToast}
+          </div>
+        )}
         {screen.name === 'home' && (
           <KidHome
             settings={settings}
@@ -222,7 +253,7 @@ export function App() {
             modeChoice={screen.modeChoice}
             onExit={() => setScreen({ name: 'home' })}
             onSettingsAccentChange={handleAccentChange}
-            onSessionCompleteSync={() => void triggerBackgroundSync()}
+            onSessionCompleteSync={() => void triggerBackgroundSync(true)}
           />
         )}
 
@@ -273,7 +304,7 @@ export function App() {
             mistakes={mistakes}
             stats={stats}
             settings={settings}
-            onTriggerSync={() => void triggerBackgroundSync()}
+            onTriggerSync={() => void triggerBackgroundSync(true)}
             onPracticeWords={(title, targetWords) =>
               setScreen({
                 name: 'study',

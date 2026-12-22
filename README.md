@@ -2,7 +2,7 @@
 
 专为小学低年级（1–3 年级）孩子打造的跨端背单词 PWA 应用，采用 **单 Node.js 进程全栈架构**（Vite React PWA + Hono API）与 **本地优先（IndexedDB）+ 轻量 PostgreSQL 云同步**。
 
-详细产品与技术规划见 [docs/PLAN.md](docs/PLAN.md)。
+详细产品与技术规划见 [docs/PLAN.md](docs/PLAN.md)，日常拍照让 AI 直接录词流程见 [docs/IMPORT_WORKFLOW.md](docs/IMPORT_WORKFLOW.md) 与 [AGENTS.md](AGENTS.md)。
 
 ## 核心功能
 
