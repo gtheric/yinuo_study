@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb347" />
+      <stop offset="100%" stop-color="#ff7b54" />
+    </linearGradient>
+    <linearGradient id="whale" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#56ccf2" />
+      <stop offset="100%" stop-color="#2f80ed" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#bg)" />
+  <circle cx="388" cy="116" r="46" fill="#fff3c4" opacity="0.9" />
+  <path d="M120 300 C120 210, 210 170, 295 185 C365 198, 405 245, 405 300 C405 352, 360 385, 275 385 L180 385 C140 385, 120 348, 120 300 Z" fill="url(#whale)" />
+  <path d="M385 280 C432 252, 462 215, 456 268 C452 300, 474 328, 444 342 C412 355, 392 322, 385 305 Z" fill="#2f80ed" />
+  <path d="M150 326 C188 366, 266 376, 336 346 C318 378, 260 392, 198 386 C166 382, 146 358, 150 326 Z" fill="#dff6ff" />
+  <circle cx="206" cy="272" r="16" fill="#1f2937" />
+  <circle cx="211" cy="267" r="5" fill="#ffffff" />
+  <circle cx="242" cy="296" r="14" fill="#ff9aa2" opacity="0.65" />
+  <path d="M192 308 Q208 322 224 308" stroke="#1f2937" stroke-width="8" stroke-linecap="round" fill="none" />
+  <path d="M262 178 Q252 130 222 126" stroke="#ffffff" stroke-width="12" stroke-linecap="round" fill="none" />
+  <path d="M276 178 Q286 126 318 122" stroke="#ffffff" stroke-width="12" stroke-linecap="round" fill="none" />
+  <text x="256" y="458" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="60" font-weight="800" fill="#ffffff">ABC</text>
+</svg>

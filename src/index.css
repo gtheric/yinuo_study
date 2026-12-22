@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    font-family:
+      "PingFang SC",
+      "Hiragino Sans GB",
+      "Microsoft YaHei",
+      ui-rounded,
+      "SF Pro Rounded",
+      system-ui,
+      -apple-system,
+      sans-serif;
+    background-color: #fff9f0;
+    color: #2f2a25;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 0.75rem);
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+}
+
+.kid-card {
+  background: #ffffff;
+  border: 2px solid #fde7c7;
+  box-shadow: 0 6px 0 rgba(245, 158, 11, 0.12);
+}
+
+.kid-btn {
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.kid-btn:active {
+  transform: translateY(2px);
+}
+
+@keyframes gentle-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes gentle-wiggle {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-float {
+  animation: gentle-bounce 2.8s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: gentle-wiggle 0.3s ease-in-out;
+}
+
+.animate-pop {
+  animation: pop-in 0.22s ease-out;
+}

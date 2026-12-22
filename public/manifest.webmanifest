@@ -1,0 +1,18 @@
+{
+  "name": "一诺单词岛 · Yinuo Study",
+  "short_name": "一诺单词岛",
+  "description": "给小学低年级孩子打造的科学背单词乐园：双音标发音、科学记忆曲线、错题小怪兽、课本拍照导入。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff9f0",
+  "theme_color": "#ff8c42",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
